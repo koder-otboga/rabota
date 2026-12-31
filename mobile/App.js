@@ -71,7 +71,10 @@ export default function App() {
         colored += 1;
       }
     }
-    const parts = [notes ? `Заметок: ${notes}` : 'Заметок пока нет'];
+    const parts = [
+      notes ? `Заметок: ${notes}` : 'Заметок пока нет',
+      `Сумма: ${Calendar.formatNumber(Calendar.sumMonthNumbers(data, prefix))}`
+    ];
     if (colored) {
       parts.push(`Цветных дней: ${colored}`);
     }

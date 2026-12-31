@@ -138,6 +138,36 @@
     return `rgba(${red}, ${green}, ${blue}, ${alpha})`;
   }
 
+  function extractNumbers(text) {
+    if (typeof text !== 'string') {
+      return [];
+    }
+    const matches = text.match(/[+-]?\d+(?:[.,]\d+)?/g) || [];
+    return matches.map((value) => Number(value.replace(',', '.')));
+  }
+
+  function sumMonthNumbers(data, monthPrefix = '') {
+    const days = data && data.days ? data.days : {};
+    let total = 0;
+    for (const [key, day] of Object.entries(days)) {
+      if (monthPrefix && !key.startsWith(monthPrefix)) {
+        continue;
+      }
+      for (const value of extractNumbers(day && day.note)) {
+        total += value;
+      }
+    }
+    return Math.round((total + Number.EPSILON) * 100) / 100;
+  }
+
+  function formatNumber(value) {
+    const rounded = Math.round((value + Number.EPSILON) * 100) / 100;
+    if (Object.is(rounded, -0)) {
+      return '0';
+    }
+    return String(rounded).replace('.', ',');
+  }
+
   function formatMonth(date) {
     const parts = new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric' }).formatToParts(date);
     const month = parts.find((part) => part.type === 'month').value;
@@ -159,6 +189,8 @@
     sanitizeData,
     withDay,
     colorWithAlpha,
-    formatMonth
+    formatMonth,
+    sumMonthNumbers,
+    formatNumber
   };
 });

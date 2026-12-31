@@ -69,3 +69,23 @@ test('colorWithAlpha converts hex colors to rgba', () => {
 test('formatMonth returns month and year without an extra suffix', () => {
   assert.equal(Model.formatMonth(new Date(2024, 1, 1)), 'февраль 2024');
 });
+
+test('sumMonthNumbers adds integers and decimal numbers for the selected month', () => {
+  const data = {
+    days: {
+      '2024-02-01': { note: '5 и 2,5', color: '' },
+      '2024-02-02': { note: '-1 + 3.25', color: '' },
+      '2024-03-01': { note: '100', color: '' }
+    }
+  };
+
+  assert.equal(Model.sumMonthNumbers(data, '2024-02'), 9.75);
+  assert.equal(Model.sumMonthNumbers(data, '2024-03'), 100);
+});
+
+test('sumMonthNumbers returns zero without numbers and formatNumber uses a comma', () => {
+  const data = Model.withDay(Model.emptyData(), '2024-02-01', { note: 'без чисел' });
+  assert.equal(Model.sumMonthNumbers(data, '2024-02'), 0);
+  assert.equal(Model.formatNumber(9.75), '9,75');
+  assert.equal(Model.formatNumber(0), '0');
+});

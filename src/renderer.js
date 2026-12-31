@@ -181,7 +181,10 @@
       }
     }
 
-    const parts = [notes ? `Заметок: ${notes}` : 'Заметок пока нет'];
+    const parts = [
+      notes ? `Заметок: ${notes}` : 'Заметок пока нет',
+      `Сумма: ${Model.formatNumber(Model.sumMonthNumbers(state.data, monthPrefix))}`
+    ];
     if (colored) {
       parts.push(`Цветных дней: ${colored}`);
     }

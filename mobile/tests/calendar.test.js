@@ -70,3 +70,23 @@ test('date formatting uses Russian month names', () => {
   assert.equal(Calendar.formatMonth(new Date(2024, 1, 1)), 'Февраль 2024');
   assert.equal(Calendar.formatFullDate('2024-02-01'), 'чт, 1 февраля 2024');
 });
+
+test('sumMonthNumbers adds integers and decimal numbers for the selected month', () => {
+  const data = {
+    days: {
+      '2024-02-01': { note: '5 и 2,5', color: '' },
+      '2024-02-02': { note: '-1 + 3.25', color: '' },
+      '2024-03-01': { note: '100', color: '' }
+    }
+  };
+
+  assert.equal(Calendar.sumMonthNumbers(data, '2024-02'), 9.75);
+  assert.equal(Calendar.sumMonthNumbers(data, '2024-03'), 100);
+});
+
+test('sumMonthNumbers returns zero without numbers and formatNumber uses a comma', () => {
+  const data = Calendar.withDay(Calendar.emptyData(), '2024-02-01', { note: 'без чисел' });
+  assert.equal(Calendar.sumMonthNumbers(data, '2024-02'), 0);
+  assert.equal(Calendar.formatNumber(9.75), '9,75');
+  assert.equal(Calendar.formatNumber(0), '0');
+});
