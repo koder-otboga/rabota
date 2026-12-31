@@ -1,0 +1,36 @@
+name: Mobile build
+
+on:
+  push:
+    branches:
+      - main
+      - 'vibe/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-bundle:
+    name: Test and bundle iPhone and Android apps
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Run tests
+        run: npm test
+      - name: Bundle Android app
+        run: npx expo export --platform android --output-dir dist/android
+      - name: Bundle iPhone app
+        run: npx expo export --platform ios --output-dir dist/ios
