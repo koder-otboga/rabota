@@ -29,3 +29,15 @@ npm start
 npm run check
 npm test
 ```
+
+## iPhone и Android
+
+Мобильная версия находится в папке `mobile` и использует Expo. Одна кодовая база поддерживает iPhone и Android.
+
+```bash
+cd mobile
+npm ci
+npm start
+```
+
+Для запуска на телефоне используйте Expo Go или development build через EAS. Публикация в App Store и Google Play требует соответствующих аккаунтов.
